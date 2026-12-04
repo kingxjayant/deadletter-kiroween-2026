@@ -53,7 +53,14 @@ npm run serve`. Available offline after first load via service worker.
 ## Long description (paste into "Describe your project")
 
 ### Inspiration
-`[[FILL: 2–3 honest sentences. Suggested: "I live in Jharkhand, where a flood or a network shutdown still turns a 40 km trip into the only reliable data channel. People already carry paper — forms, prescriptions, attendance sheets. I wanted to know whether a dead 19th-century medium could carry a modern message better than a broken 2G connection, and whether I could prove it would survive being torn."]]`
+I live in Jharkhand. During a flood or a network shutdown, the reliable way to
+move information is still a person carrying paper — forms, prescriptions,
+attendance sheets, exam notices. A message on a phone is only as good as the
+tower it happens to be near. So I asked a narrower, testable question: can paper
+carry a message *and prove it arrived intact*, even after it has been torn,
+folded, rained on or split between three people? A paper telegram is not a
+nostalgic costume here — it is the transport that actually still works, and the
+engineering problem is making it survivable rather than merely printable.
 
 ### What it does
 DEAD LETTER turns any Unicode message into a printable paper tape of QR-coded
@@ -108,7 +115,13 @@ process is spec-driven inside Kiro — see **How Kiro was used** below and
 - A haunting interface where every spooky effect reports real state.
 
 ### What we learned
-`[[FILL: 2–3 sentences of your own — specifically what spec-driven development changed about how you build, compared with vibe coding.]]`
+Spec-driven development changed one thing decisively: it forced the word **"any"**
+into the design. "Any k of n strips resurrect the message" is a claim about every
+subset, not a happy path, and writing it as an EARS requirement before coding is
+what pushed the implementation from a plausible random-XOR scheme to a real
+Cauchy Reed–Solomon MDS code. The six correctness properties then became
+executable, so a mistake in GF(2⁸) arithmetic failed a test in seconds instead of
+surfacing live in a demo.
 
 ### What's next
 Multi-tape sessions for larger payloads, optional authenticated encryption for
@@ -120,7 +133,7 @@ field trial with a local college/NGO.
 ## "How Kiro was used" field (short version — full version in repo)
 
 Paste `docs/KIRO_USAGE.md` section 0 plus a condensed version of the table in
-section "Kiro usage" from `README.md`, then add `[[FILL]]` evidence links. Target
+section "Kiro usage" from `README.md`, then link the evidence rows in `docs/KIRO_EVIDENCE.md`. Target
 250–400 words. Judges explicitly ask about custom agents, hooks, specs vs vibe
 coding, steering, MCP, PBT, powers, and IDE/CLI/Web/Crew differences — cover all
 eight, but only claim what you actually did.

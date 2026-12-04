@@ -1,0 +1,25 @@
+{
+  "format": "deadletter/v1",
+  "id": "sampl001",
+  "k": 8,
+  "n": 14,
+  "length": 175,
+  "fingerprint": "a57656e3293c07c0",
+  "createdAt": "2026-12-04T13:39:43.367Z",
+  "tiles": [
+    "DL1|sampl001|8|14|0|175|a57656e3293c07c0|22|4KSo4KWH4KSf4KS14KSw4KWN4KSVIA==|4f86d885",
+    "DL1|sampl001|8|14|1|175|a57656e3293c07c0|22|4KSu4KSw4KWHIOCkl+Clh+ClpCDgpA==|a30f83cc",
+    "DL1|sampl001|8|14|2|175|a57656e3293c07c0|22|quCkvuCkqOClgCDgpKzgpKLgpLwg4A==|aed5c7a6",
+    "DL1|sampl001|8|14|3|175|a57656e3293c07c0|22|pLDgpLngpLIg4KSs4KS+4KWkIOCksA==|e7a4b7f7",
+    "DL1|sampl001|8|14|4|175|a57656e3293c07c0|22|4KS+4KS24KSoIDMg4KSm4KS/4KSoIA==|61ca06c4",
+    "DL1|sampl001|8|14|5|175|a57656e3293c07c0|22|4KSs4KS+4KSV4KWAIOKAlCDgpJzgpA==|db25eceb",
+    "DL1|sampl001|8|14|6|175|a57656e3293c07c0|22|r+CkguCkpCDgpJXgpYHgpK7gpL7gpA==|d9f1c8f5",
+    "DL1|sampl001|8|14|7|175|a57656e3293c07c0|22|sCwg4KSo4KS+4KSX4KSq4KWB4KSwAA==|01a7184b",
+    "DL1|sampl001|8|14|8|175|a57656e3293c07c0|22|AgCl5vXPUAM5murUb5oyd8HrRGt6nw==|c2b13869",
+    "DL1|sampl001|8|14|9|175|a57656e3293c07c0|22|tGPXNmvoRSI+c/1CyJ/Vg6ASHTqijg==|e2563d5e",
+    "DL1|sampl001|8|14|10|175|a57656e3293c07c0|22|n9yi76999jGessODd0JxnOzxGM/9RQ==|1fa19fd4",
+    "DL1|sampl001|8|14|11|175|a57656e3293c07c0|22|f7hwMBcJVpkUk++q6PF24nz/zttGxA==|afb4d997",
+    "DL1|sampl001|8|14|12|175|a57656e3293c07c0|22|M61EpxkIE6GbbeUTZ74CLZ6TB3aCOQ==|756c4338",
+    "DL1|sampl001|8|14|13|175|a57656e3293c07c0|22|gOJPb8945aYW5UleFuL1nYP0xPHJcQ==|cd5d21c2"
+  ]
+}

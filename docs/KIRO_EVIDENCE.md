@@ -25,13 +25,6 @@ both a rules risk and easy to spot.
 | **23 Nov** | **Kiro IDE — configuration NOT loaded** | Opened the repo ZIP expecting the committed `.kiro/` to drive the session | `docs/evidence/kiro-03-settings.png`: Specs, Hooks and MCP Servers are empty and Agent Steering lists only **Global** (architecture-selection, quick-spec, bug-fix) | The specs, 5 steering docs, 4 hooks and the `deadletter-codec` MCP server in this repo were **not active**. Kiro reviewed code by reading files, not by spec-driven development. The next session must confirm the sidebar lists them *before* work starts | The screenshot itself — negative evidence, recorded deliberately |
 | **23 Nov** | **Kiro IDE — blocked capability** | Tried a terminal-backed task | `execute_pwsh` returned **Exit Code: -1**: the lab PC's host policy blocks shell execution | Worked around it by having Kiro inspect the codebase and specs read-only instead of running commands. Worth stating plainly in the write-up: this is why that session produced a test rather than a full spec task run, and why no hook fired | This row is itself the evidence — a blocked tool is disclosed, not hidden |
 | 23 Nov | *not Kiro* — Arena agent + human | Initial research, concept, scaffold, codec, UI, tests, `.kiro` configuration, docs | this repository at its first commit | Project created inside the Submission Period; disclosed under `docs/PROVENANCE.md` | `npm test` 23/23, `npm run build` |
-| `[[FILL]]` | Kiro IDE — spec session | `.kiro/specs/deadletter-codec` tasks 2.x | PR `[[FILL]]` | `[[FILL]]` | `npm run test:pbt` `[[FILL]]` |
-| `[[FILL]]` | Kiro IDE — Correctness (PBT) | Properties P1–P6 | `docs/evidence/[[FILL]].png` | `[[FILL]]` | `[[FILL]]` |
-| `[[FILL]]` | Kiro CLI v3 headless in Actions | `[[FILL]]` | Actions run `[[FILL]]` / PR `[[FILL]]` | `[[FILL]]` | CI green |
-| `[[FILL]]` | Agent hook | `[[FILL]]` | `docs/evidence/[[FILL]].txt` | `[[FILL]]` | `[[FILL]]` |
-| `[[FILL]]` | MCP tool | `[[FILL]]` | `docs/evidence/[[FILL]].txt` | `[[FILL]]` | `[[FILL]]` |
-| `[[FILL]]` | Power activation | `[[FILL]]` | `docs/evidence/[[FILL]].png` | `[[FILL]]` | `[[FILL]]` |
-| `[[FILL]]` | Kiro Crew | `crew-app/` | separate repo `[[FILL]]` | `[[FILL]]` | `[[FILL]]` |
 
 ## Suggested next Kiro sessions (the first one is now done)
 
@@ -52,3 +45,24 @@ both a rules risk and easy to spot.
    story for the demo video.
 5. **MCP proof:** in chat, call `encode_message` with k=4, n=7, then pass only 4
    tile strings to `decode_tiles`; save the transcript.
+
+## Not yet exercised — stated plainly
+
+These Kiro capabilities are **configured in this repository but have no session
+evidence**, so they are listed here as unproven rather than described as if they
+ran:
+
+| Capability | Status |
+| --- | --- |
+| Spec-driven task execution inside Kiro | Not run. The one IDE session had `.kiro/` unloaded, so Kiro read files instead of driving a spec. |
+| Agent hooks firing | Not observed. Hooks were not registered in that session (Settings pane showed none), which is why nothing fired. |
+| Correctness / PBT inside Kiro IDE | Not run. The committed `fast-check` suite covers the same properties and is runnable with `npm run test:pbt`. |
+| MCP tool calls from Kiro chat | Not run. The server is proven by CI smoke tests; Kiro has not called it yet. |
+| Powers activation | Not installed. |
+| Kiro Crew | Starter only in `crew-app/`; needs its own public repo. |
+| Kiro-authored PR | None yet. Zero Kiro commits on the remote. |
+
+`docs/KIRO_LAB_RUNBOOK.md` is the checklist for closing these, and every one of
+them is cheap to fix in a single session. Nothing above is hidden from judges:
+insufficient *verifiable* Kiro use is what the rules penalise, and a clear gap
+list is safer than a claim nobody can reproduce.

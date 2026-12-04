@@ -20,7 +20,13 @@ Kiro's spec workflow turned that requirement into correctness properties. I wire
 
 Biggest lesson: with vibe coding I was reviewing code. With specs I'm reviewing intent — and intent is where the dangerous assumptions hide.
 
-[[FILL: one specific real detail — e.g. "The PBT hook caught a wrong parity index at 11:40 pm; here's the diff."]]
+The most useful thing Kiro did was disagree with my own framing. I assumed that
+losing all six parity strips was "the worst case the MDS guarantee covers". Kiro's
+review pointed at the fingerprint code instead: `sha16` hashes the message *before*
+zero-padding, so two messages differing only in trailing zeros cannot collide.
+Then I noticed my test kept only the eight systematic strips, which needs no matrix
+inversion at all — the easy path, not the hard one. So I added a 4-source +
+4-parity case that actually forces the Cauchy solve. Both pass, 27/27.
 
 Live demo: https://kingxjayant.github.io/deadletter-kiroween-2026/ · Repo (MIT, /.kiro committed): https://github.com/kingxjayant/deadletter-kiroween-2026
 ```

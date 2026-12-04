@@ -23,7 +23,7 @@ Target: submit by **Thu 3 Dec evening IST**, with 24+ hours of buffer.
       reload after the service worker installs.
 - [ ] Fix anything from `docs/RISK_REGISTER.md` section C that you can still see.
 - [ ] Capture 6 gallery screenshots + a short GIF of the tear → verified moment.
-- [ ] Add real Kiro session rows to `docs/KIRO_EVIDENCE.md`; fill every `[[FILL]]`
+- [x] Add real Kiro session rows to `docs/KIRO_EVIDENCE.md` (1 session, 23 Nov)
       in `docs/KIRO_USAGE.md` and `docs/SUBMISSION_COPY.md`.
 - [ ] **Record the demo video** following `docs/VIDEO_SCRIPT.md` (2:35–2:45).
       Upload public to YouTube; put the URL in `docs/SUBMISSION_COPY.md`.

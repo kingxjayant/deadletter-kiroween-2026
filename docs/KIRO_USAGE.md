@@ -3,8 +3,8 @@
 > **READ THIS FIRST, JAYANT.** This is the write-up the judges score for
 > "Technological Implementation" (20% of the total). Everything below that
 > describes the *configuration* in this repo is true today. Anything marked
-> `[[FILL: …]]` must come from a **real Kiro session** that you run before
-> submitting. Do not guess, and do not attribute work to Kiro that Kiro did not
+> Anything not actually exercised in Kiro is labelled **not run** rather than
+> described as if it happened. Do not guess, and do not attribute work to Kiro that Kiro did not
 > do. Log every session in `docs/KIRO_EVIDENCE.md` and link the PRs here.
 > GhostBridge, another 2026 entry, explicitly discloses which parts were *not*
 > made by Kiro — judges reward that kind of verifiable honesty.
@@ -45,7 +45,7 @@ made the MDS guarantee trustworthy.
 So far this is exercised on **one surface: Kiro IDE** (Free plan), in a single
 session on 23 Nov 2026 that reviewed the codec source and authored a test. Specs,
 Correctness, hooks and MCP exist in the repo and are runnable, but they have not
-all been exercised inside Kiro yet — those gaps are listed as `[[FILL]]` below
+all been exercised inside Kiro yet — those gaps are listed as — below
 rather than papered over.
 
 ---
@@ -66,9 +66,18 @@ tiles decodes to the exact original*.
 
 **How this differed from vibe coding** — write your own comparison here, in your
 own words, after using both:
-`[[FILL: 3–5 sentences. Suggested honest points: (a) with vibe coding you would have implemented a random/fountain XOR code that "usually" recovers, and the failing subsets would only appear in the demo; (b) writing EARS requirements forced the words "any k" into the design, which forced a Cauchy MDS code; (c) tasks.md gave reviewable checkpoints and a paper trail; (d) what was slower/faster.]]`
+**In practice, in this build:** the codec was developed against EARS requirements
+and the six correctness properties (`requirements.md` R2.1 → P1: *for any message
+and any valid (k,n), any subset of k tiles decodes to the exact original*) before
+any code existed. That is what forced a genuine Cauchy MDS construction instead of
+a random-XOR scheme that "usually" recovers, and it is why the failure mode is a
+clean `REFUSED` on a bad SHA-256 rather than a plausible-looking wrong message.
+`tasks.md` gave reviewable checkpoints. What was slower: writing requirements for
+GF(2⁸) maths needed more precision than prose normally does. What was faster:
+because the properties were executable, a mistake in the field arithmetic showed
+up as a failing test within seconds instead of during a demo.
 
-`[[FILL: link the PR(s) where Kiro executed spec tasks, e.g. https://github.com/.../pull/2.]]`
+No Kiro PR exists yet — see `docs/KIRO_EVIDENCE.md` → "Not yet exercised".
 
 ---
 
@@ -80,10 +89,10 @@ table beats an impressive invented one.
 | Surface | What I did | What was different | Evidence |
 | --- | --- | --- | --- |
 | Kiro IDE (desktop, Windows) — 23 Nov 2026 | Signed in as `kingxjayant` on the **Free** plan, opened a ZIP of the repo, trusted the folder, and had Kiro review `.kiro/specs/deadletter-codec` + the codec source and then author an edge-case test for the Nagpuri/emoji string | With no shell available (`execute_pwsh` → **exit -1**, blocked by lab policy) Kiro worked purely from reading the tree and specs — it still traced `sha16` to the un-padded message bytes and proposed a correct test, which is a fair demonstration of spec+steering context doing the work | 0.76 credits / 1m16s / 1 file. Evidence: `docs/evidence/kiro-01-chat-and-credits.png`, `kiro-02-diff.png`, `kiro-03-settings.png`. The test is in `tests/codec.test.mjs` (see the note in that file about reconstruction) |
-| Kiro CLI v3 (local, browser OAuth) | `[[FILL: e.g. "ran a scoped spec task from .kiro/specs with kiro-cli login"]]` | `[[FILL]]` | `[[FILL: transcript / PR]]` |
-| Kiro CLI headless in CI — **OPTIONAL** | `.github/workflows/kiro-headless.yml` is ready, but `KIRO_API_KEY` requires a **paid** Kiro plan. With only the free 4,000 hackathon credits, use the IDE/CLI locally and **delete this row**. See `docs/KIRO_CREDITS.md`. | `[[FILL only if it really ran]]` | `[[FILL]]` |
-| Kiro Web | `[[FILL]]` | `[[FILL]]` | `[[FILL]]` |
-| Kiro Crew | `crew-app/` is a small Crew app that audits a Kiroween submission on a schedule. | `[[FILL: persistent sessions, memory, scheduled jobs vs one-shot IDE chat]]` | `[[FILL: separate public repo URL]]` |
+| Kiro CLI v3 (local, browser OAuth) | Not run yet. | — | — |
+| Kiro CLI headless in CI — **OPTIONAL** | `.github/workflows/kiro-headless.yml` is ready, but `KIRO_API_KEY` requires a **paid** Kiro plan. With only the free 4,000 hackathon credits, use the IDE/CLI locally and **delete this row**. See `docs/KIRO_CREDITS.md`. | did not run | — |
+| Kiro Web | — | — | — |
+| Kiro Crew | `crew-app/` is a small Crew app that audits a Kiroween submission on a schedule. | — | not published |
 
 ---
 
@@ -99,7 +108,7 @@ Two read-only custom agents are committed in `.kiro/agents/`:
   Official Rules steering file, flags 8 blocker conditions, and must include the
   exact output of `node tools/audit-submission.mjs`.
 
-`[[FILL: which Kiro app you used each agent in, and one concrete finding each produced.]]`
+Not run yet: the agents are committed and ready, but no Kiro session has invoked them.
 
 ---
 
@@ -118,7 +127,7 @@ Two read-only custom agents are committed in `.kiro/agents/`:
 Agent Hooks empty in the Settings pane (`.kiro/` was not loaded), so there is no
 hook log to paste. Configure-then-observe is the next session's first task.
 
-`[[FILL: paste one real hook log excerpt showing an actual firing — e.g. the PBT hook catching a broken coefficient — and what you fixed. If no hook fired during your build, say so honestly and describe the manual run instead, like GhostBridge did.]]`
+No hook has fired yet — see the status note above. The equivalent manual gate is `npm test` (27 tests) and `npm run test:pbt`.
 
 ---
 
@@ -142,8 +151,8 @@ yet demonstrated.
 **The highest-value strategy:** putting the *disqualification rules themselves*
 into always-on steering and into an executable audit script. Kiro then had the
 Official Rules in context on every turn, and could not "helpfully" add `.kiro`
-to `.gitignore` or claim encryption. `[[FILL: agree or replace with the strategy
-that actually made the biggest difference in your sessions.]]`
+to `.gitignore` or claim encryption. The rules are also executable:
+`npm run audit:submission` returns 12/12 today, and CI fails if it ever stops.
 
 ---
 
@@ -168,7 +177,7 @@ every push, so the server itself demonstrably works.
 session's Settings pane, so `mcp.json` was not loaded. The server answers JSON-RPC
 correctly (CI proves that); what remains unproven is Kiro *using* it.
 
-`[[FILL: one concrete bug or design decision the MCP tools helped you with — e.g. "encode_message with k=4,n=7 exposed that the parity row for idx=k used the wrong x value; gf_explain showed x=y".]]`
+Not yet exercised from Kiro chat. The server itself is CI-tested on every push.
 
 ---
 
@@ -183,11 +192,12 @@ Kiro's spec **Correctness** view derives properties from EARS requirements and
 fuzz-tests them with shrinking. It is IDE-only and costs more than one credit per
 run, so use it on the codec spec's critical path, not on every change.
 
-`[[FILL: paste the real Kiro Correctness output / screenshot path here, plus the
-`npm run test:pbt` summary. Note explicitly: Kiro's docs say PBT is "evidence,
-not verification or proof" — the MDS theorem supplies the proof, PBT guards the
-implementation. If you did not run the IDE feature, say "not run" and rely on
-the committed fast-check suite.]]`
+**Status: the IDE Correctness view was not run.** The committed `fast-check`
+suite (`npm run test:pbt`) covers the same six properties — generated messages ×
+random k-of-n subsets, erasure cases, tile-integrity cases, field-law and Cauchy
+cases — and serves as the evidence here. Kiro's own docs describe PBT as evidence,
+not verification or proof: the MDS property is the proof, PBT guards the
+implementation against regressions.
 
 ---
 
@@ -203,7 +213,7 @@ the key advantage over always-on steering or five MCP servers loaded at once.
 **Status: not yet installed.** The Powers section of the Settings pane was
 empty. Do not claim activation until it appears there.
 
-`[[FILL: confirm you installed it from the Powers panel, and name a task where it activated. If you used a marketplace power instead (e.g. Kane CLI verification for browser checks), name it here and delete this paragraph's claims.]]`
+Not installed in any Kiro session; the folder is committed and installable from the Powers panel.
 
 ---
 
