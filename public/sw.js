@@ -1,6 +1,6 @@
 /* DEAD LETTER — offline app-shell cache.
    The app must work with zero network, because that is the whole point. */
-const CACHE = 'deadletter-v1';
+const CACHE = 'deadletter-v2';  // bump on every shell change so clients drop stale app.js
 const SHELL = ['./', './index.html', './styles.css', './app.js', './vendor/jsQR.js'];
 
 self.addEventListener('install', (event) => {
