@@ -2277,19 +2277,35 @@
       status(`Camera refused: ${error.message}. Paste tape text instead \u2014 no permission is required for that path.`, "warn");
     }
   }
+  var wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   async function oneClickDemo() {
-    status("Running the full transmission: compose \u2192 print \u2192 tear \u2192 resurrect\u2026", "ok");
-    $("message").value = SAMPLE;
-    $("char-count").textContent = `${bytes(SAMPLE)} bytes`;
-    showTab("compose");
-    await commit();
-    if (!state.tape) return;
-    tearRandom();
-    await new Promise((resolve) => setTimeout(resolve, 650));
-    takeToRevive();
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    await revive();
-    status("End-to-end demo complete: the message survived a torn tape, offline.", "ok");
+    const button = $("btn-demo");
+    if (button.disabled) return;
+    button.disabled = true;
+    button.textContent = "Running\u2026";
+    try {
+      status("Step 1 of 5 \u2014 writing a message the way it would actually be written\u2026", "ok");
+      $("message").value = SAMPLE;
+      $("char-count").textContent = `${bytes(SAMPLE)} bytes`;
+      showTab("compose");
+      await wait(900);
+      status("Step 2 of 5 \u2014 committing it to a 14-strip paper tape. Any 8 of them will do\u2026", "ok");
+      await commit();
+      if (!state.tape) return;
+      await wait(1200);
+      status("Step 3 of 5 \u2014 tearing 6 strips away at random. Watch the health badge\u2026", "ok");
+      tearRandom();
+      await wait(1600);
+      status("Step 4 of 5 \u2014 carrying the 8 survivors to the other side\u2026", "ok");
+      takeToRevive();
+      await wait(1e3);
+      status("Step 5 of 5 \u2014 resurrecting the message and verifying its SHA-256\u2026", "ok");
+      await revive();
+      status("Demo complete: 8 of 14 strips resurrected the exact message \u2014 no network at any point.", "ok");
+    } finally {
+      button.disabled = false;
+      button.textContent = "\u25B6 One-click demo";
+    }
   }
   function bind() {
     $("tab-compose").addEventListener("click", () => showTab("compose"));

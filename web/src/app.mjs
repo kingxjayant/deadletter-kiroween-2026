@@ -287,19 +287,40 @@ async function startCamera() {
   }
 }
 
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function oneClickDemo() {
-  status('Running the full transmission: compose → print → tear → resurrect…', 'ok');
-  $('message').value = SAMPLE;
-  $('char-count').textContent = `${bytes(SAMPLE)} bytes`;
-  showTab('compose');
-  await commit();
-  if (!state.tape) return;
-  tearRandom();
-  await new Promise((resolve) => setTimeout(resolve, 650));
-  takeToRevive();
-  await new Promise((resolve) => setTimeout(resolve, 500));
-  await revive();
-  status('End-to-end demo complete: the message survived a torn tape, offline.', 'ok');
+  const button = $('btn-demo');
+  if (button.disabled) return;
+  button.disabled = true;
+  button.textContent = 'Running…';
+  try {
+    status('Step 1 of 5 — writing a message the way it would actually be written…', 'ok');
+    $('message').value = SAMPLE;
+    $('char-count').textContent = `${bytes(SAMPLE)} bytes`;
+    showTab('compose');
+    await wait(900);
+
+    status('Step 2 of 5 — committing it to a 14-strip paper tape. Any 8 of them will do…', 'ok');
+    await commit();
+    if (!state.tape) return;
+    await wait(1200);
+
+    status('Step 3 of 5 — tearing 6 strips away at random. Watch the health badge…', 'ok');
+    tearRandom();
+    await wait(1600);
+
+    status('Step 4 of 5 — carrying the 8 survivors to the other side…', 'ok');
+    takeToRevive();
+    await wait(1000);
+
+    status('Step 5 of 5 — resurrecting the message and verifying its SHA-256…', 'ok');
+    await revive();
+    status('Demo complete: 8 of 14 strips resurrected the exact message — no network at any point.', 'ok');
+  } finally {
+    button.disabled = false;
+    button.textContent = '▶ One-click demo';
+  }
 }
 
 function bind() {

@@ -43,7 +43,8 @@ test('one-click demo resurrects a torn tape with SHA-256 verification', async ()
   const document = window.document;
   document.getElementById('btn-demo').click();
   // jsdom timers are slower under the test runner: poll for the verdict.
-  for (let i = 0; i < 40 && !/VERIFIED|REFUSED/.test(document.getElementById('verdict').textContent); i += 1) {
+  // The demo is deliberately paced (~5s of narrated steps), so allow a wide window.
+  for (let i = 0; i < 140 && !/VERIFIED|REFUSED/.test(document.getElementById('verdict').textContent); i += 1) {
     await new Promise((resolve) => setTimeout(resolve, 150));
   }
 
